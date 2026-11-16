@@ -1,5 +1,35 @@
 [
   {
+    "id": "proj-embellish-gold",
+    "slug": "embellish-gold",
+    "name": "Embellish Gold",
+    "category": "E-commerce",
+    "shortDescription": "Online store in Dubai for 18K gold, silver, and diamond jewelry, with UAE delivery and no-cost EMI.",
+    "description": "Embellish Gold is an online jewelry store in Dubai. Shoppers can browse 18K gold sets, silver, and diamond pieces, plus a perfume range, and check out with express UAE delivery, cash on delivery, or no-cost EMI. I built the store so each collection is easy to scan and a piece can be added to the cart without extra steps.",
+    "image": "/uploads/embellish-gold.jpg",
+    "gallery": [],
+    "techStack": [
+      "Shopify",
+      "Liquid",
+      "JavaScript"
+    ],
+    "liveUrl": "https://embellishgold.com/",
+    "featured": true,
+    "clientNiche": "Gold Jewelry, Dubai",
+    "role": "Shopify Developer",
+    "features": [
+      "18K gold, silver, and diamond catalog",
+      "Jewelry sets, rings, bangles, and necklaces",
+      "Price-tier stores and special deals",
+      "No-cost EMI, cash on delivery, and UAE express delivery",
+      "Mobile shopping layout"
+    ],
+    "challenges": "The catalog mixes gold, silver, diamonds, and perfume, so a single grid makes the right piece hard to find.",
+    "solutions": "Grouped the shop by metal and jewelry type, and kept delivery, EMI, and checkout visible from the first screen.",
+    "createdAt": "2026-11-16T11:30:00.000Z",
+    "updatedAt": "2026-11-16T11:30:00.000Z"
+  },
+  {
     "id": "proj-bamboo-shoots-club",
     "slug": "bamboo-shoots-club",
     "name": "Bamboo Shoots Club",
