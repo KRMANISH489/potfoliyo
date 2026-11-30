@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Check, Clock } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
@@ -25,18 +22,14 @@ export default function Pricing() {
         />
 
         <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
-          {PRICING_PLANS.map((plan, index) => (
-            <motion.article
+          {PRICING_PLANS.map((plan) => (
+            <article
               key={plan.name}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.08 }}
               className={cn(
-                "relative flex h-full flex-col rounded-2xl border p-6 backdrop-blur-xl sm:p-8",
+                "relative flex h-full flex-col rounded-2xl border p-6 sm:p-8",
                 plan.popular
-                  ? "border-cyan-400/40 bg-gradient-to-b from-cyan-500/10 to-violet-600/10 shadow-lg shadow-cyan-500/10"
-                  : "border-white/10 bg-white/5"
+                  ? "border-cyan-400/40 bg-gradient-to-b from-cyan-500/10 to-violet-600/10"
+                  : "border-white/10 bg-[#12121a]"
               )}
             >
               {plan.popular && (
@@ -83,7 +76,7 @@ export default function Pricing() {
                   Domain & hosting not included
                 </p>
               </div>
-            </motion.article>
+            </article>
           ))}
         </div>
       </div>

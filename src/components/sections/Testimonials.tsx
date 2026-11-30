@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
@@ -19,14 +16,8 @@ export default function Testimonials() {
         />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2">
-          {TESTIMONIALS.map((testimonial, index) => (
-            <motion.div
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
-            >
+          {TESTIMONIALS.map((testimonial) => (
+            <div key={testimonial.name}>
               <GlassCard className="relative h-full">
                 <Quote className="absolute right-6 top-6 h-8 w-8 text-cyan-500/20" />
                 <div className="flex gap-1">
@@ -40,7 +31,7 @@ export default function Testimonials() {
                   <p className="text-sm text-slate-500">{testimonial.role}</p>
                 </div>
               </GlassCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

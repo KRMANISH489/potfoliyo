@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { ExternalLink, ArrowUpRight, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -12,15 +9,9 @@ interface ProjectCardProps {
   index?: number;
 }
 
-export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.05 }}
-      className="group overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10"
-    >
+    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#12121a] [content-visibility:auto] [contain-intrinsic-size:auto_420px] transition-colors duration-300 hover:border-cyan-500/30">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={project.image}
@@ -79,6 +70,6 @@ export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
           </Link>
         </div>
       </div>
-    </motion.article>
+    </article>
   );
 }

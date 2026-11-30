@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { SITE_CONFIG } from "@/lib/constants";
@@ -25,38 +24,20 @@ export default function Hero() {
       {/* Animated background */}
       <div className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[#0a0a0f]" />
-        <motion.div
-          className="absolute -left-32 top-20 h-96 w-96 rounded-full bg-cyan-500/20 blur-[120px]"
-          animate={{ x: [0, 50, 0], y: [0, 30, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute -right-32 top-40 h-96 w-96 rounded-full bg-violet-600/20 blur-[120px]"
-          animate={{ x: [0, -40, 0], y: [0, -20, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
+        <div className="absolute -left-32 top-20 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl" />
+        <div className="absolute -right-32 top-40 h-72 w-72 rounded-full bg-violet-600/15 blur-3xl" />
         <div className="absolute inset-0 bg-[url('/grid.svg')] bg-center opacity-20" />
       </div>
 
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-12 px-4 py-20 sm:px-6 lg:flex-row lg:gap-16 lg:px-8 lg:py-32">
         {/* Text content */}
-        <motion.div
-          className="flex-1 text-center lg:text-left"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <motion.div
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.2 }}
-          >
+        <div className="flex-1 text-center lg:text-left">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2">
             <Sparkles className="h-4 w-4 text-cyan-400" />
             <span className="text-sm font-medium text-cyan-400">
               {SITE_CONFIG.yearsOfExperience} Years Exp · {SITE_CONFIG.location} · Available for work
             </span>
-          </motion.div>
+          </div>
 
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl xl:text-7xl">
             Hi, I&apos;m{" "}
@@ -94,16 +75,11 @@ export default function Hero() {
               Contact Me
             </Button>
           </div>
-        </motion.div>
+        </div>
 
         {/* Code visual */}
-        <motion.div
-          className="relative w-full max-w-lg flex-1"
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          <div className="rounded-2xl border border-white/10 bg-white/5 p-1 backdrop-blur-xl shadow-2xl shadow-cyan-500/10">
+        <div className="relative w-full max-w-lg flex-1">
+          <div className="rounded-2xl border border-white/10 bg-[#12121a] p-1 shadow-2xl shadow-cyan-500/10">
             <div className="flex items-center gap-2 rounded-t-xl border-b border-white/10 bg-white/5 px-4 py-3">
               <div className="h-3 w-3 rounded-full bg-red-500/80" />
               <div className="h-3 w-3 rounded-full bg-yellow-500/80" />
@@ -112,13 +88,7 @@ export default function Hero() {
             </div>
             <pre className="overflow-x-auto p-6 font-mono text-sm leading-relaxed">
               {codeLines.map((line, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.5 + i * 0.1 }}
-                  className="text-slate-300"
-                >
+                <div key={i} className="text-slate-300">
                   <span className="mr-4 select-none text-slate-600">{i + 1}</span>
                   <span
                     dangerouslySetInnerHTML={{
@@ -127,27 +97,19 @@ export default function Hero() {
                         .replace(/const|role|skills|passion/g, '<span class="text-violet-400">$&</span>'),
                     }}
                   />
-                </motion.div>
+                </div>
               ))}
             </pre>
           </div>
 
           {/* Floating badges */}
-          <motion.div
-            className="absolute -right-4 top-8 rounded-xl border border-white/10 bg-[#0a0a0f]/90 px-4 py-2 shadow-lg backdrop-blur-sm"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 3, repeat: Infinity }}
-          >
+          <div className="absolute -right-4 top-8 hidden rounded-xl border border-white/10 bg-[#0a0a0f] px-4 py-2 shadow-lg sm:block">
             <span className="text-xs font-semibold text-cyan-400">React.js</span>
-          </motion.div>
-          <motion.div
-            className="absolute -left-4 bottom-12 rounded-xl border border-white/10 bg-[#0a0a0f]/90 px-4 py-2 shadow-lg backdrop-blur-sm"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 4, repeat: Infinity }}
-          >
+          </div>
+          <div className="absolute -left-4 bottom-12 hidden rounded-xl border border-white/10 bg-[#0a0a0f] px-4 py-2 shadow-lg sm:block">
             <span className="text-xs font-semibold text-violet-400">MongoDB</span>
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -4,17 +4,19 @@ import Script from "next/script";
 import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
 import { siteJsonLd } from "@/lib/seo";
-import ChatBot from "@/components/chatbot/ChatBot";
-import { IntroLoader } from "@/components/ui/LoadingScreen";
+import ChatBotLoader from "@/components/chatbot/ChatBotLoader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
 });
 
 const socialTitle = `${SITE_CONFIG.brand} | ${SITE_CONFIG.role}`;
@@ -64,6 +66,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.svg",
   },
+  verification: {
+    google: "CxF2_TfH4zccdR3z9xzz_QpMflc5ctBlW7vf8XaayDI",
+  },
 };
 
 export default function RootLayout({
@@ -92,9 +97,8 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
         />
-        <IntroLoader />
         {children}
-        <ChatBot />
+        <ChatBotLoader />
       </body>
     </html>
   );

@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import {
   Code2,
   Server,
@@ -32,13 +29,7 @@ export default function Skills() {
           {SKILL_CATEGORIES.map((category, index) => {
             const Icon = icons[index] || Code2;
             return (
-              <motion.div
-                key={category.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-              >
+              <div key={category.title}>
                 <GlassCard className="h-full">
                   <div className="mb-4 flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20">
@@ -57,7 +48,7 @@ export default function Skills() {
                     ))}
                   </div>
                 </GlassCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>

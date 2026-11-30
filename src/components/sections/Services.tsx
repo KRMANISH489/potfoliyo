@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import {
   Layout,
   Globe,
@@ -41,16 +38,10 @@ export default function Services() {
         />
 
         <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICES.map((service, index) => {
+          {SERVICES.map((service) => {
             const Icon = iconMap[service.icon] || Code2;
             return (
-              <motion.div
-                key={service.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-              >
+              <div key={service.title}>
                 <GlassCard className="h-full">
                   <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20">
                     <Icon className="h-6 w-6 text-cyan-400" />
@@ -58,7 +49,7 @@ export default function Services() {
                   <h3 className="text-base font-semibold text-white">{service.title}</h3>
                   <p className="mt-2 text-sm text-slate-400">{service.description}</p>
                 </GlassCard>
-              </motion.div>
+              </div>
             );
           })}
         </div>

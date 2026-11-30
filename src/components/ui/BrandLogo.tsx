@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -24,15 +21,13 @@ function LogoMark({ size }: { size: "sm" | "md" | "lg" | "xl" }) {
   const s = sizes[size];
 
   return (
-    <motion.div
+    <div
       className={cn(
         "relative flex shrink-0 items-center justify-center overflow-hidden",
         "border border-white/10 bg-gradient-to-br from-[#111118] to-[#0a0a0f]",
-        "font-mono font-bold shadow-lg shadow-black/40",
+        "font-mono font-bold shadow-lg shadow-black/40 transition-transform duration-200 group-hover:scale-105",
         s.box
       )}
-      whileHover={{ scale: 1.04, borderColor: "rgba(34, 211, 238, 0.35)" }}
-      transition={{ type: "spring", stiffness: 420, damping: 22 }}
     >
       <span className={cn("absolute left-0 top-0 rounded-tl-lg border-l-2 border-t-2 border-cyan-400/70", s.corner)} />
       <span className={cn("absolute bottom-0 right-0 rounded-br-lg border-b-2 border-r-2 border-violet-500/70", s.corner)} />
@@ -42,13 +37,7 @@ function LogoMark({ size }: { size: "sm" | "md" | "lg" | "xl" }) {
         <span className="text-violet-400">A</span>
       </span>
 
-      <motion.span
-        className="pointer-events-none absolute inset-0 z-20 bg-gradient-to-r from-transparent via-white/15 to-transparent"
-        initial={{ x: "-100%" }}
-        whileHover={{ x: "100%" }}
-        transition={{ duration: 0.45, ease: "easeInOut" }}
-      />
-    </motion.div>
+    </div>
   );
 }
 

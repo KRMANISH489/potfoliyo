@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { WORK_PROCESS } from "@/lib/constants";
 
@@ -20,19 +17,15 @@ export default function Process() {
 
           <div className="space-y-12">
             {WORK_PROCESS.map((step, index) => (
-              <motion.div
+              <div
                 key={step.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
                 className={`relative flex flex-col gap-6 md:flex-row md:items-center ${
                   index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                 }`}
               >
                 <div className={`flex-1 ${index % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
                   <div
-                    className={`rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm ${
+                    className={`rounded-2xl border border-white/10 bg-[#12121a] p-6 ${
                       index % 2 === 0 ? "md:ml-auto md:max-w-md" : "md:mr-auto md:max-w-md"
                     }`}
                   >
@@ -45,7 +38,7 @@ export default function Process() {
                 <div className="absolute left-8 hidden h-4 w-4 -translate-x-1/2 rounded-full border-2 border-cyan-400 bg-[#0a0a0f] md:left-1/2 md:block" />
 
                 <div className="hidden flex-1 md:block" />
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

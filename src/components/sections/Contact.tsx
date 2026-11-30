@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { Mail, Phone, MessageCircle, Send, Loader2 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -137,12 +136,7 @@ export default function Contact() {
         />
 
         <div className="mt-16 grid gap-8 lg:grid-cols-5">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
+          <div className="lg:col-span-2">
             <GlassCard hover={false}>
               <h3 className="text-lg font-semibold text-white">Get in Touch</h3>
               <p className="mt-2 text-sm text-slate-400">{SITE_CONFIG.location}</p>
@@ -181,14 +175,9 @@ export default function Contact() {
                 ))}
               </div>
             </GlassCard>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-3"
-          >
+          <div className="lg:col-span-3">
             <GlassCard hover={false}>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
@@ -319,7 +308,7 @@ export default function Contact() {
                 </Button>
               </form>
             </GlassCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

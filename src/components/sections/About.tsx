@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { CheckCircle2, User } from "lucide-react";
 import Image from "next/image";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -43,13 +40,7 @@ export default function About() {
 
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Profile image */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="relative"
-          >
+          <div className="relative">
             <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-1">
               <div className="relative flex h-full w-full items-end justify-center overflow-hidden rounded-xl bg-white pt-10 px-3">
                 <div className="relative h-[88%] w-full">
@@ -59,7 +50,6 @@ export default function About() {
                     fill
                     className="object-contain object-bottom"
                     sizes="(max-width: 768px) 100vw, 400px"
-                    priority
                   />
                 </div>
               </div>
@@ -68,16 +58,10 @@ export default function About() {
               <p className="text-2xl font-bold text-cyan-400">{SITE_CONFIG.yearsOfExperience}+</p>
               <p className="text-sm text-slate-400">Years Experience</p>
             </div>
-          </motion.div>
+          </div>
 
           {/* Bio content */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
-          >
+          <div className="space-y-6">
             <p className="text-lg text-slate-300">
               I&apos;m <strong className="text-white">{SITE_CONFIG.name}</strong>, a{" "}
               {SITE_CONFIG.role.toLowerCase()} based in {SITE_CONFIG.location}.
@@ -92,7 +76,7 @@ export default function About() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
         <div className="mt-16 grid gap-6 md:grid-cols-2">

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +19,7 @@ const variants = {
   primary:
     "bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40",
   secondary:
-    "bg-white/10 text-white border border-white/20 hover:bg-white/15 backdrop-blur-sm",
+    "bg-white/10 text-white border border-white/20 hover:bg-white/15",
   ghost: "text-slate-300 hover:text-white hover:bg-white/5",
   outline:
     "border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10",
@@ -44,7 +43,7 @@ export default function Button({
   external,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-300",
+    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]",
     variants[variant],
     sizes[size],
     disabled && "opacity-50 cursor-not-allowed",
@@ -54,41 +53,21 @@ export default function Button({
   if (href) {
     if (external) {
       return (
-        <motion.a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={classes}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
+        <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
           {children}
-        </motion.a>
+        </a>
       );
     }
     return (
       <Link href={href} className={classes}>
-        <motion.span
-          className="inline-flex items-center gap-2"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          {children}
-        </motion.span>
+        {children}
       </Link>
     );
   }
 
   return (
-    <motion.button
-      type={type}
-      onClick={onClick}
-      disabled={disabled}
-      className={classes}
-      whileHover={disabled ? undefined : { scale: 1.02 }}
-      whileTap={disabled ? undefined : { scale: 0.98 }}
-    >
+    <button type={type} onClick={onClick} disabled={disabled} className={classes}>
       {children}
-    </motion.button>
+    </button>
   );
 }
