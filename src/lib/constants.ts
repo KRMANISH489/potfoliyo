@@ -23,7 +23,7 @@ export const SITE_CONFIG = {
   github: "https://github.com/krmanish489",
   location: "New Delhi, India",
   siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL || "https://codabhi-dev.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.codabhi.com"
   ).replace(/\/$/, ""),
 };
 
