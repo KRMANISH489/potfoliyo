@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, Phone, MessageCircle, Send, Loader2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Mail, Phone, Send, Loader2 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import SectionHeading from "@/components/ui/SectionHeading";
 import GlassCard from "@/components/ui/GlassCard";
@@ -24,88 +25,35 @@ const emptyForm: FormState = {
   message: "",
 };
 
-/** Build WhatsApp chat URL with prefilled form details */
-function buildWhatsAppUrl(form: FormState) {
-  const lines = [
-    `Hi ${SITE_CONFIG.name.split(" ")[0]}, I found your portfolio (${SITE_CONFIG.brand}).`,
-    "",
-    `Name: ${form.name}`,
-    `Email: ${form.email}`,
-    form.phone ? `Phone: ${form.phone}` : null,
-    form.projectType ? `Project Type: ${form.projectType}` : null,
-    "",
-    `Message: ${form.message}`,
-  ].filter(Boolean);
-
-  return `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
-}
-
-/** Build mailto URL so the message opens in user's email app to your inbox */
-function buildMailtoUrl(form: FormState) {
-  const subject = `Portfolio Inquiry${form.projectType ? ` — ${form.projectType}` : ""} | ${form.name}`;
-  const body = [
-    `Name: ${form.name}`,
-    `Email: ${form.email}`,
-    form.phone ? `Phone / WhatsApp: ${form.phone}` : null,
-    form.projectType ? `Project Type: ${form.projectType}` : null,
-    "",
-    "Message:",
-    form.message,
-    "",
-    "— Sent from CodAbhi portfolio contact form",
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  return `mailto:${SITE_CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-}
-
 export default function Contact() {
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(emptyForm);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [whatsappUrl, setWhatsappUrl] = useState("");
-  const [mailtoUrl, setMailtoUrl] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
 
-    const waUrl = buildWhatsAppUrl(form);
-    const emailUrl = buildMailtoUrl(form);
-    setWhatsappUrl(waUrl);
-    setMailtoUrl(emailUrl);
-
     try {
-      // Best-effort local log (may fail on Vercel — that's OK)
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
-      }).catch(() => null);
+      });
 
-      // Open WhatsApp + Email with form content (without leaving the page)
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      const mailLink = document.createElement("a");
-      mailLink.href = emailUrl;
-      mailLink.style.display = "none";
-      document.body.appendChild(mailLink);
-      mailLink.click();
-      document.body.removeChild(mailLink);
+      if (!res.ok) {
+        setStatus("error");
+        return;
+      }
 
-      setStatus("success");
       setForm(emptyForm);
+      router.push("/thank-you");
     } catch {
       setStatus("error");
     }
   };
 
   const contactLinks = [
-    {
-      label: "WhatsApp",
-      href: SITE_CONFIG.whatsappLink,
-      icon: MessageCircle,
-      color: "hover:text-green-400",
-    },
     {
       label: "Email",
       href: `mailto:${SITE_CONFIG.email}`,
@@ -150,9 +98,7 @@ export default function Contact() {
                   {SITE_CONFIG.email}
                 </a>
                 <a
-                  href={SITE_CONFIG.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`tel:${SITE_CONFIG.phone.replace(/\s/g, "")}`}
                   className="flex items-center gap-3 text-slate-300 transition-colors hover:text-cyan-400"
                 >
                   <Phone className="h-5 w-5 text-cyan-400" />
@@ -212,7 +158,7 @@ export default function Contact() {
                 <div className="grid gap-5 sm:grid-cols-2">
                   <div>
                     <label className="mb-2 block text-sm font-medium text-slate-300">
-                      Phone / WhatsApp
+                      Phone Number
                     </label>
                     <input
                       type="tel"
@@ -257,39 +203,9 @@ export default function Contact() {
                   />
                 </div>
 
-                {status === "success" && (
-                  <div className="space-y-3 rounded-xl border border-green-500/20 bg-green-500/10 p-4">
-                    <p className="text-sm text-green-400">
-                      Opening WhatsApp and Email with your message…
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {whatsappUrl && (
-                        <a
-                          href={whatsappUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-lg bg-green-500/20 px-3 py-2 text-xs font-medium text-green-400 hover:bg-green-500/30"
-                        >
-                          <MessageCircle className="h-3.5 w-3.5" />
-                          Open WhatsApp
-                        </a>
-                      )}
-                      {mailtoUrl && (
-                        <a
-                          href={mailtoUrl}
-                          className="inline-flex items-center gap-2 rounded-lg bg-cyan-500/20 px-3 py-2 text-xs font-medium text-cyan-400 hover:bg-cyan-500/30"
-                        >
-                          <Mail className="h-3.5 w-3.5" />
-                          Open Email
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                )}
-
                 {status === "error" && (
                   <p className="text-sm text-red-400">
-                    Something went wrong. Please use WhatsApp or email me directly.
+                    Something went wrong. Please try again or email me directly.
                   </p>
                 )}
 
@@ -297,12 +213,12 @@ export default function Contact() {
                   {status === "loading" ? (
                     <>
                       <Loader2 className="h-5 w-5 animate-spin" />
-                      Opening…
+                      Sending…
                     </>
                   ) : (
                     <>
                       <Send className="h-5 w-5" />
-                      Send via WhatsApp & Email
+                      Submit Inquiry
                     </>
                   )}
                 </Button>

@@ -5,11 +5,13 @@ import { Menu, X } from "lucide-react";
 import { NAV_LINKS } from "@/lib/constants";
 import BrandLogo from "@/components/ui/BrandLogo";
 import Button from "@/components/ui/Button";
+import { useLeadPopup } from "@/components/lead/LeadPopup";
 import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { openLeadPopup } = useLeadPopup();
 
   useEffect(() => {
     const onScroll = () => {
@@ -55,11 +57,7 @@ export default function Navbar() {
         </ul>
 
         <div className="hidden lg:block">
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={() => handleNavClick("#contact")}
-          >
+          <Button variant="primary" size="sm" onClick={openLeadPopup}>
             Hire Me
           </Button>
         </div>
@@ -93,7 +91,10 @@ export default function Navbar() {
                   variant="primary"
                   size="md"
                   className="w-full"
-                  onClick={() => handleNavClick("#contact")}
+                  onClick={() => {
+                    setIsOpen(false);
+                    openLeadPopup();
+                  }}
                 >
                   Hire Me
                 </Button>

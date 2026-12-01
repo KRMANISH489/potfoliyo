@@ -5,6 +5,7 @@ import "./globals.css";
 import { SITE_CONFIG } from "@/lib/constants";
 import { siteJsonLd } from "@/lib/seo";
 import ChatBotLoader from "@/components/chatbot/ChatBotLoader";
+import { LeadPopupProvider } from "@/components/lead/LeadPopup";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -97,8 +98,10 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
         />
-        {children}
-        <ChatBotLoader />
+        <LeadPopupProvider>
+          {children}
+          <ChatBotLoader />
+        </LeadPopupProvider>
       </body>
     </html>
   );

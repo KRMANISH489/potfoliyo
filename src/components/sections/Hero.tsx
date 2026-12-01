@@ -2,6 +2,7 @@
 
 import { ArrowRight, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useLeadPopup } from "@/components/lead/LeadPopup";
 import { SITE_CONFIG } from "@/lib/constants";
 
 const codeLines = [
@@ -15,6 +16,7 @@ const codeLines = [
 ];
 
 export default function Hero() {
+  const { openLeadPopup } = useLeadPopup();
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
@@ -67,11 +69,7 @@ export default function Hero() {
               View My Work
               <ArrowRight className="h-5 w-5" />
             </Button>
-            <Button
-              variant="secondary"
-              size="lg"
-              onClick={() => scrollTo("contact")}
-            >
+            <Button variant="secondary" size="lg" onClick={openLeadPopup}>
               Contact Me
             </Button>
           </div>

@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { promises as fs } from "fs";
-import path from "path";
-
-const CONTACTS_PATH = path.join(process.cwd(), "data", "contacts.json");
+import { SITE_CONFIG } from "@/lib/constants";
 
 /**
  * POST /api/contact
- * Best-effort local log. Primary delivery is WhatsApp + Email from the client.
- * On Vercel (read-only FS) this still returns success so the form never fails.
+ * Forwards the lead to Google Apps Script (Sheet + email notification).
  */
 export async function POST(request: NextRequest) {
   try {
@@ -18,34 +14,46 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    const submission = {
-      id: Date.now().toString(),
-      name,
-      email,
-      phone: phone || "",
-      projectType: projectType || "",
-      message,
-      createdAt: new Date().toISOString(),
+    const sheetsUrl =
+      process.env.GOOGLE_SHEETS_WEBAPP_URL ||
+      "https://script.google.com/macros/s/AKfycbxcQ0XQiu37cPbDIvTV8NJOmjNdMsqDghtvMRdEAZjEbu9eOv5DFneNth9AuHN6nUd33Q/exec";
+
+    const payload = {
+      name: String(name).trim(),
+      email: String(email).trim(),
+      phone: phone ? String(phone).trim() : "",
+      projectType: projectType ? String(projectType).trim() : "",
+      message: String(message).trim(),
+      source: SITE_CONFIG.siteUrl,
     };
 
-    try {
-      let contacts: typeof submission[] = [];
-      try {
-        const data = await fs.readFile(CONTACTS_PATH, "utf-8");
-        contacts = JSON.parse(data);
-      } catch {
-        // File may not exist yet
-      }
+    const response = await fetch(sheetsUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      redirect: "follow",
+    });
 
-      contacts.push(submission);
-      await fs.mkdir(path.dirname(CONTACTS_PATH), { recursive: true });
-      await fs.writeFile(CONTACTS_PATH, JSON.stringify(contacts, null, 2));
+    if (!response.ok) {
+      return NextResponse.json({ error: "Could not save your message." }, { status: 502 });
+    }
+
+    // Apps Script may return text/plain JSON
+    const text = await response.text();
+    try {
+      const data = JSON.parse(text) as { success?: boolean; error?: string };
+      if (data.success === false) {
+        return NextResponse.json(
+          { error: data.error || "Could not save your message." },
+          { status: 502 }
+        );
+      }
     } catch {
-      // Expected on serverless/read-only hosts — client still opens WhatsApp + Email
+      // Some deployments return empty/HTML after redirect — treat OK status as success
     }
 
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ error: "Could not send your message." }, { status: 500 });
   }
 }
