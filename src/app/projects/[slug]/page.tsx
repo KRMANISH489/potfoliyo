@@ -29,7 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
 
-  if (!project) return { title: "Project Not Found" };
+  if (!project) {
+    return {
+      title: "Project Not Found",
+      robots: { index: false, follow: false },
+    };
+  }
 
   const path = `/projects/${project.slug}`;
 
@@ -40,10 +45,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       canonical: path,
     },
     openGraph: {
-      title: `${project.name} | ${SITE_CONFIG.name}`,
+      title: `${project.name} | ${SITE_CONFIG.brand}`,
       description: project.shortDescription,
       url: path,
       images: [{ url: project.image, alt: project.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | ${SITE_CONFIG.brand}`,
+      description: project.shortDescription,
+      images: [project.image],
     },
   };
 }

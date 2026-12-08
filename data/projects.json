@@ -1,5 +1,35 @@
 [
   {
+    "id": "proj-unaj-solar",
+    "slug": "unaj-solar",
+    "name": "UNAJ Solar",
+    "category": "Business Websites",
+    "shortDescription": "Solar company website in Najafgarh for rooftop solar installation across Delhi NCR, with subsidy help and quote leads.",
+    "description": "UNAJ SOLAR SYSTEMS is a solar panel company based in Najafgarh, Delhi. The site presents residential and commercial rooftop solar, explains Delhi subsidy and net metering, and gives homeowners and businesses a clear path to request a quote. I built a lead-focused business website that leads with the service area and the next step, instead of a generic brochure layout.",
+    "image": "/uploads/unaj-solar.jpg",
+    "gallery": [],
+    "techStack": [
+      "Next.js",
+      "React",
+      "Tailwind CSS"
+    ],
+    "liveUrl": "https://www.unajsolar.com/",
+    "featured": true,
+    "clientNiche": "Solar Installation, Delhi NCR",
+    "role": "Full Stack Developer",
+    "features": [
+      "Residential and commercial rooftop solar sections",
+      "Delhi NCR and Najafgarh local positioning",
+      "Subsidy and net metering explanation",
+      "Quote and brochure call to action",
+      "Mobile-first lead capture layout"
+    ],
+    "challenges": "Solar searches mix homes, businesses, and subsidy questions, so a long brochure page hides the quote.",
+    "solutions": "Grouped residential and commercial offers clearly, put subsidy help in plain language, and kept the quote action visible from the first screen.",
+    "createdAt": "2026-12-08T09:20:00.000Z",
+    "updatedAt": "2026-12-08T09:20:00.000Z"
+  },
+  {
     "id": "proj-embellish-gold",
     "slug": "embellish-gold",
     "name": "Embellish Gold",

@@ -11,16 +11,16 @@ export const SITE_CONFIG = {
     "I build fast websites with React.js, Node.js, and MongoDB — and handle the SEO that helps them get found.",
   /** Search snippet. Keep this under 160 characters so Google does not cut it. */
   metaDescription:
-    "Full stack developer in New Delhi. I build landing pages, business websites, and web apps, with on-page, technical, and local SEO.",
+    "Full stack developer in New Delhi for React, Next.js, and SEO. Landing pages, business websites, Shopify stores, and local SEO that helps clients get found.",
   yearsOfExperience: 3,
   intro:
     "I am a Full Stack Developer with 3 years of hands-on experience in landing pages, business websites, and full-stack web apps. I also offer SEO: on-page, technical, and local work, plus keyword research and rank tracking for the sites I build.",
   email: "krmanish489@gmail.com",
-  phone: "+91 9173234214",
-  whatsapp: "919173234214",
-  whatsappLink: "https://wa.link/ra43rd",
+  phone: "+91 9771047128",
+  whatsapp: "919771047128",
+  whatsappLink: "https://wa.me/919771047128",
   linkedin: "https://www.linkedin.com/in/abhishek-mishra0606/",
-  github: "https://github.com/krmanish489",
+  github: "https://github.com/KRMANISH489",
   location: "New Delhi, India",
   siteUrl: (
     process.env.NEXT_PUBLIC_SITE_URL || "https://www.codabhi.com"

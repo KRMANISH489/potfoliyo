@@ -3,6 +3,7 @@ import { GitHubIcon, LinkedInIcon } from "@/components/ui/SocialIcons";
 import Link from "next/link";
 import BrandLogo from "@/components/ui/BrandLogo";
 import { NAV_LINKS, SITE_CONFIG } from "@/lib/constants";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#08080d]">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-4">
           <div>
             <BrandLogo href={undefined} size="md" />
             <p className="mt-4 text-sm text-slate-400">
@@ -34,6 +35,40 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-white">
+              SEO Pages
+            </h3>
+            <ul className="mt-4 space-y-2">
+              <li>
+                <Link
+                  href="/services"
+                  className="text-sm text-slate-400 transition-colors hover:text-cyan-400"
+                >
+                  All Services
+                </Link>
+              </li>
+              {SEO_PAGES.map((page) => (
+                <li key={page.slug}>
+                  <Link
+                    href={`/services/${page.slug}`}
+                    className="text-sm text-slate-400 transition-colors hover:text-cyan-400"
+                  >
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link
+                  href="/resources/website-seo-checklist"
+                  className="text-sm text-slate-400 transition-colors hover:text-cyan-400"
+                >
+                  SEO Checklist
+                </Link>
+              </li>
             </ul>
           </div>
 

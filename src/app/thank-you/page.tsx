@@ -9,6 +9,9 @@ import { SITE_CONFIG } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Thank You",
   description: "Your message was sent successfully.",
+  alternates: {
+    canonical: "/thank-you",
+  },
   robots: {
     index: false,
     follow: false,

@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/lib/constants";
+import { SEO_PAGES } from "@/lib/seo-pages";
 
 export function absoluteUrl(path = "/") {
   const base = SITE_CONFIG.siteUrl.replace(/\/$/, "");
@@ -49,16 +50,30 @@ export function siteJsonLd() {
         description: SITE_CONFIG.metaDescription,
         telephone,
         email: SITE_CONFIG.email,
-        areaServed: {
-          "@type": "City",
-          name: "New Delhi",
-        },
+        areaServed: [
+          { "@type": "City", name: "New Delhi" },
+          { "@type": "AdministrativeArea", name: "Delhi NCR" },
+          { "@type": "Country", name: "India" },
+        ],
         address: {
           "@type": "PostalAddress",
           addressLocality: "New Delhi",
           addressCountry: "IN",
         },
         founder: { "@id": personId },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "CodAbhi services",
+          itemListElement: SEO_PAGES.map((page) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: page.title,
+              url: absoluteUrl(`/services/${page.slug}`),
+              description: page.metaDescription,
+            },
+          })),
+        },
       },
     ],
   };
