@@ -17,7 +17,7 @@ export default function Projects({ projects }: ProjectsProps) {
     filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
-    <section id="projects" className="relative py-24 sm:py-32">
+    <section id="projects" className="relative bg-section-alt py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           label="Portfolio"
@@ -36,7 +36,7 @@ export default function Projects({ projects }: ProjectsProps) {
         </div>
 
         {filtered.length === 0 && (
-          <p className="mt-12 text-center text-slate-400">
+          <p className="mt-12 text-center text-neutral-600">
             No projects found in this category yet.
           </p>
         )}

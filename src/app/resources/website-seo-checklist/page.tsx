@@ -93,13 +93,13 @@ export default function WebsiteSeoChecklistPage() {
       <Navbar />
       <main className="pt-28 pb-24">
         <article className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#ff6a00]">
             Free resource
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
             Website SEO checklist
           </h1>
-          <p className="mt-5 text-lg text-slate-400">
+          <p className="mt-5 text-lg text-neutral-600">
             Use this when you launch a portfolio, client site, or landing page.
             It mirrors what ranking freelancers in India already do — without
             spam directories or bought link packs.
@@ -108,11 +108,11 @@ export default function WebsiteSeoChecklistPage() {
           <div className="mt-12 space-y-10">
             {checklist.map((group) => (
               <section key={group.title}>
-                <h2 className="text-2xl font-bold text-white">{group.title}</h2>
+                <h2 className="text-2xl font-bold text-neutral-900">{group.title}</h2>
                 <ul className="mt-4 space-y-3">
                   {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-slate-300">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
+                    <li key={item} className="flex items-start gap-3 text-neutral-700">
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6a00]" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -121,9 +121,9 @@ export default function WebsiteSeoChecklistPage() {
             ))}
           </div>
 
-          <section className="mt-14 rounded-2xl border border-white/10 bg-[#12121a] p-6 sm:p-8">
-            <h2 className="text-xl font-bold text-white">Want this done on your site?</h2>
-            <p className="mt-3 text-slate-400">
+          <section className="mt-14 rounded-2xl border border-black/10 bg-white p-6 sm:p-8">
+            <h2 className="text-xl font-bold text-neutral-900">Want this done on your site?</h2>
+            <p className="mt-3 text-neutral-600">
               CodAbhi builds the pages and applies this checklist during launch —
               titles, schema, sitemap, and local setup included.
             </p>
@@ -138,9 +138,9 @@ export default function WebsiteSeoChecklistPage() {
             </div>
           </section>
 
-          <p className="mt-8 text-sm text-slate-500">
+          <p className="mt-8 text-sm text-neutral-500">
             More services:{" "}
-            <Link href="/services" className="text-cyan-400 hover:text-cyan-300">
+            <Link href="/services" className="text-[#ff6a00] hover:text-[#ff8533]">
               /services
             </Link>
           </p>

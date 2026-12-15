@@ -29,8 +29,8 @@ export default function ProjectFilter({ active, onChange }: ProjectFilterProps) 
           className={cn(
             "rounded-full px-4 py-2 text-sm font-medium transition-all duration-300",
             active === filter.value
-              ? "bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-cyan-500/25"
-              : "border border-white/10 bg-white/5 text-slate-400 hover:border-cyan-500/30 hover:text-white"
+              ? "bg-gradient-to-r from-[#ff6a00] to-[#e85d00] text-white shadow-lg shadow-orange-500/25"
+              : "border border-black/[0.06] bg-white text-neutral-600 shadow-[0_1px_2px_rgba(0,0,0,0.04)] hover:border-orange-500/30 hover:text-neutral-900"
           )}
         >
           {filter.label}

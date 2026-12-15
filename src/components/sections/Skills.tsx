@@ -15,9 +15,7 @@ const icons = [Code2, Server, Database, Layout, Wrench, Rocket, Search];
 
 export default function Skills() {
   return (
-    <section id="skills" className="relative py-24 sm:py-32">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-cyan-500/5 to-transparent" />
-
+    <section id="skills" className="relative bg-section py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           label="Skills"
@@ -32,16 +30,16 @@ export default function Skills() {
               <div key={category.title}>
                 <GlassCard className="h-full">
                   <div className="mb-4 flex items-center gap-3">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500/20 to-violet-600/20">
-                      <Icon className="h-6 w-6 text-cyan-400" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-orange-500/20 to-[#ff6a00]/15">
+                      <Icon className="h-6 w-6 text-[#ff6a00]" />
                     </div>
-                    <h3 className="text-lg font-semibold text-white">{category.title}</h3>
+                    <h3 className="text-lg font-semibold text-neutral-900">{category.title}</h3>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {category.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-300 transition-colors hover:border-cyan-500/30 hover:text-cyan-400"
+                        className="rounded-lg border border-black/10 bg-black/[0.03] px-3 py-1.5 text-sm text-neutral-700 transition-colors hover:border-orange-500/30 hover:text-[#ff6a00]"
                       >
                         {skill}
                       </span>

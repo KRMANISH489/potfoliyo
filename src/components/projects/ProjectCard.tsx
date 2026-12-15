@@ -11,7 +11,7 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="group overflow-hidden rounded-2xl border border-white/10 bg-[#12121a] [content-visibility:auto] [contain-intrinsic-size:auto_420px] transition-colors duration-300 hover:border-cyan-500/30">
+    <article className="group overflow-hidden rounded-2xl border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04)] [content-visibility:auto] [contain-intrinsic-size:auto_420px] transition-all duration-300 hover:border-orange-500/25 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]">
       <div className="relative aspect-video overflow-hidden">
         <Image
           src={project.image}
@@ -20,23 +20,23 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-transparent to-transparent opacity-60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-50" />
         {project.featured && (
-          <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute left-4 top-4 inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#ff6a00] to-[#e85d00] px-3 py-1 text-xs font-semibold text-white">
             <Star className="h-3 w-3 fill-current" />
             Featured
           </span>
         )}
-        <span className="absolute right-4 top-4 rounded-full border border-white/20 bg-black/50 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
+        <span className="absolute right-4 top-4 rounded-full border border-black/15 bg-black/50 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm">
           {project.category}
         </span>
       </div>
 
       <div className="p-6">
-        <h3 className="text-xl font-bold text-white group-hover:text-cyan-400 transition-colors">
+        <h3 className="text-xl font-bold text-neutral-900 group-hover:text-[#ff6a00] transition-colors">
           {project.name}
         </h3>
-        <p className="mt-2 line-clamp-2 text-sm text-slate-400">
+        <p className="mt-2 line-clamp-2 text-sm text-neutral-600">
           {project.shortDescription}
         </p>
 
@@ -44,13 +44,13 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="rounded-md bg-white/5 px-2 py-1 text-xs text-slate-400"
+              className="rounded-md bg-black/[0.03] px-2 py-1 text-xs text-neutral-600"
             >
               {tech}
             </span>
           ))}
           {project.techStack.length > 4 && (
-            <span className="rounded-md bg-white/5 px-2 py-1 text-xs text-slate-500">
+            <span className="rounded-md bg-black/[0.03] px-2 py-1 text-xs text-neutral-500">
               +{project.techStack.length - 4}
             </span>
           )}
@@ -63,7 +63,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </Button>
           <Link
             href={`/projects/${project.slug}`}
-            className="inline-flex items-center gap-1 text-sm font-semibold text-cyan-400 transition-colors hover:text-cyan-300"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#ff6a00] transition-colors hover:text-[#ff8533]"
           >
             Case Study
             <ArrowUpRight className="h-4 w-4" />

@@ -82,7 +82,7 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}
     >
-      <body className="min-h-screen bg-[#0a0a0f] text-slate-100 antialiased">
+      <body className="min-h-screen bg-[#f1f1f1] text-neutral-900 antialiased">
         <Script id="gtag-init" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];

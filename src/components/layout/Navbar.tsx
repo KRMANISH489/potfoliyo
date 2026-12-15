@@ -35,12 +35,12 @@ export default function Navbar() {
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-white/10 bg-[#0a0a0f] shadow-lg"
-          : "bg-transparent"
+          ? "border-b border-black/10 bg-[#f1f1f1]/95 shadow-sm backdrop-blur-md"
+          : "border-b border-black/5 bg-[#f1f1f1]"
       )}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <BrandLogo size="md" />
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+        <BrandLogo size="md" variant="nav" />
 
         {/* Desktop nav */}
         <ul className="hidden items-center gap-1 lg:flex">
@@ -48,7 +48,7 @@ export default function Navbar() {
             <li key={link.href}>
               <button
                 onClick={() => handleNavClick(link.href)}
-                className="rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-lg px-3 py-2 text-sm text-neutral-700 transition-colors hover:bg-black/[0.03] hover:text-neutral-900"
               >
                 {link.label}
               </button>
@@ -64,7 +64,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="rounded-lg p-2 text-white lg:hidden"
+          className="rounded-lg p-2 text-neutral-900 lg:hidden"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle menu"
         >
@@ -74,13 +74,13 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {isOpen && (
-          <div className="border-b border-white/10 bg-[#0a0a0f] lg:hidden">
+          <div className="border-b border-black/10 bg-[#f1f1f1] lg:hidden">
             <ul className="flex flex-col gap-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <button
                     onClick={() => handleNavClick(link.href)}
-                    className="w-full rounded-lg px-4 py-3 text-left text-slate-300 hover:bg-white/5 hover:text-white"
+                    className="w-full rounded-lg px-4 py-3 text-left text-neutral-700 hover:bg-black/[0.03] hover:text-neutral-900"
                   >
                     {link.label}
                   </button>

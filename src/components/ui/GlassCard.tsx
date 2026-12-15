@@ -10,8 +10,8 @@ export default function GlassCard({ children, className, hover = true }: GlassCa
   return (
     <div
       className={cn(
-        "rounded-2xl border border-white/10 bg-[#12121a] p-6",
-        hover && "transition-colors duration-300 hover:border-cyan-500/30",
+        "rounded-2xl border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.04)]",
+        hover && "transition-all duration-300 hover:border-orange-500/25 hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)]",
         className
       )}
     >

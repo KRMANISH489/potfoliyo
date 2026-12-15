@@ -30,7 +30,7 @@ const whyWorkWithMe = [
 
 export default function About() {
   return (
-    <section id="about" className="relative py-24 sm:py-32">
+    <section id="about" className="relative bg-section-alt py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           label="About Me"
@@ -41,7 +41,7 @@ export default function About() {
         <div className="mt-16 grid gap-12 lg:grid-cols-2 lg:gap-16">
           {/* Profile image */}
           <div className="relative">
-            <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-cyan-500/20 to-violet-600/20 p-1">
+            <div className="relative mx-auto aspect-square max-w-md overflow-hidden rounded-2xl border border-black/10 bg-gradient-to-br from-orange-500/20 to-[#ff6a00]/15 p-1">
               <div className="relative flex h-full w-full items-end justify-center overflow-hidden rounded-xl bg-white pt-10 px-3">
                 <div className="relative h-[88%] w-full">
                   <Image
@@ -54,25 +54,25 @@ export default function About() {
                 </div>
               </div>
             </div>
-            <div className="absolute -bottom-4 -right-4 rounded-xl border border-white/10 bg-[#0a0a0f]/90 px-6 py-4 backdrop-blur-sm">
-              <p className="text-2xl font-bold text-cyan-400">{SITE_CONFIG.yearsOfExperience}+</p>
-              <p className="text-sm text-slate-400">Years Experience</p>
+            <div className="absolute -bottom-4 -right-4 rounded-xl border border-black/10 bg-[#f1f1f1]/90 px-6 py-4 backdrop-blur-sm">
+              <p className="text-2xl font-bold text-[#ff6a00]">{SITE_CONFIG.yearsOfExperience}+</p>
+              <p className="text-sm text-neutral-600">Years Experience</p>
             </div>
           </div>
 
           {/* Bio content */}
           <div className="space-y-6">
-            <p className="text-lg text-slate-300">
-              I&apos;m <strong className="text-white">{SITE_CONFIG.name}</strong>, a{" "}
+            <p className="text-lg text-neutral-700">
+              I&apos;m <strong className="text-neutral-900">{SITE_CONFIG.name}</strong>, a{" "}
               {SITE_CONFIG.role.toLowerCase()} based in {SITE_CONFIG.location}.
             </p>
-            <p className="text-slate-400">{SITE_CONFIG.intro}</p>
+            <p className="text-neutral-600">{SITE_CONFIG.intro}</p>
 
             <div className="grid gap-3 sm:grid-cols-2">
               {highlights.map((item) => (
                 <div key={item} className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
-                  <span className="text-sm text-slate-300">{item}</span>
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6a00]" />
+                  <span className="text-sm text-neutral-700">{item}</span>
                 </div>
               ))}
             </div>
@@ -82,15 +82,15 @@ export default function About() {
         <div className="mt-16 grid gap-6 md:grid-cols-2">
           <GlassCard>
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/20">
-                <User className="h-5 w-5 text-cyan-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-orange-500/20">
+                <User className="h-5 w-5 text-[#ff6a00]" />
               </div>
-              <h3 className="text-lg font-semibold text-white">What I Build</h3>
+              <h3 className="text-lg font-semibold text-neutral-900">What I Build</h3>
             </div>
             <ul className="space-y-2">
               {buildTypes.map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-slate-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                <li key={item} className="flex items-center gap-2 text-sm text-neutral-600">
+                  <span className="h-1.5 w-1.5 rounded-full bg-orange-400" />
                   {item}
                 </li>
               ))}
@@ -99,15 +99,15 @@ export default function About() {
 
           <GlassCard>
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-500/20">
-                <CheckCircle2 className="h-5 w-5 text-violet-400" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-neutral-500/20">
+                <CheckCircle2 className="h-5 w-5 text-neutral-400" />
               </div>
-              <h3 className="text-lg font-semibold text-white">Why Work With Me</h3>
+              <h3 className="text-lg font-semibold text-neutral-900">Why Work With Me</h3>
             </div>
             <ul className="space-y-2">
               {whyWorkWithMe.map((item) => (
-                <li key={item} className="flex items-center gap-2 text-sm text-slate-400">
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet-400" />
+                <li key={item} className="flex items-center gap-2 text-sm text-neutral-600">
+                  <span className="h-1.5 w-1.5 rounded-full bg-neutral-400" />
                   {item}
                 </li>
               ))}

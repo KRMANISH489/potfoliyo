@@ -123,13 +123,13 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
   };
 
   const inputClass =
-    "w-full rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white outline-none focus:border-cyan-500/50";
+    "w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-2.5 text-sm text-neutral-900 outline-none focus:border-orange-500/50";
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Project Name *</label>
+          <label className="mb-1 block text-sm text-neutral-600">Project Name *</label>
           <input
             required
             value={form.name}
@@ -138,7 +138,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Slug</label>
+          <label className="mb-1 block text-sm text-neutral-600">Slug</label>
           <input
             value={form.slug}
             onChange={(e) => setForm({ ...form, slug: e.target.value })}
@@ -150,21 +150,21 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Category *</label>
+          <label className="mb-1 block text-sm text-neutral-600">Category *</label>
           <select
             value={form.category}
             onChange={(e) => setForm({ ...form, category: e.target.value as ProjectCategory })}
             className={inputClass}
           >
             {PROJECT_CATEGORIES.map((cat) => (
-              <option key={cat} value={cat} className="bg-[#0a0a0f]">
+              <option key={cat} value={cat} className="bg-[#f1f1f1]">
                 {cat}
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Live URL *</label>
+          <label className="mb-1 block text-sm text-neutral-600">Live URL *</label>
           <input
             required
             type="url"
@@ -176,7 +176,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Short Description *</label>
+        <label className="mb-1 block text-sm text-neutral-600">Short Description *</label>
         <input
           required
           value={form.shortDescription}
@@ -186,7 +186,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Full Description *</label>
+        <label className="mb-1 block text-sm text-neutral-600">Full Description *</label>
         <textarea
           required
           rows={4}
@@ -197,7 +197,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Project Image URL *</label>
+        <label className="mb-1 block text-sm text-neutral-600">Project Image URL *</label>
         <div className="flex gap-2">
           <input
             required
@@ -206,7 +206,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
             className={inputClass}
             placeholder="https://... or upload below"
           />
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-400 hover:border-cyan-500/30">
+          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-black/10 bg-black/[0.03] px-4 py-2 text-sm text-neutral-600 hover:border-orange-500/30">
             {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
             <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
           </label>
@@ -214,7 +214,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Gallery URLs (one per line)</label>
+        <label className="mb-1 block text-sm text-neutral-600">Gallery URLs (one per line)</label>
         <textarea
           rows={3}
           value={form.gallery}
@@ -224,7 +224,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Tech Stack (comma-separated)</label>
+        <label className="mb-1 block text-sm text-neutral-600">Tech Stack (comma-separated)</label>
         <input
           value={form.techStack}
           onChange={(e) => setForm({ ...form, techStack: e.target.value })}
@@ -235,7 +235,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Client / Niche *</label>
+          <label className="mb-1 block text-sm text-neutral-600">Client / Niche *</label>
           <input
             required
             value={form.clientNiche}
@@ -244,7 +244,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm text-slate-400">Your Role *</label>
+          <label className="mb-1 block text-sm text-neutral-600">Your Role *</label>
           <input
             required
             value={form.role}
@@ -255,7 +255,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Features (one per line)</label>
+        <label className="mb-1 block text-sm text-neutral-600">Features (one per line)</label>
         <textarea
           rows={4}
           value={form.features}
@@ -265,7 +265,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Challenges *</label>
+        <label className="mb-1 block text-sm text-neutral-600">Challenges *</label>
         <textarea
           required
           rows={3}
@@ -276,7 +276,7 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
       </div>
 
       <div>
-        <label className="mb-1 block text-sm text-slate-400">Solutions *</label>
+        <label className="mb-1 block text-sm text-neutral-600">Solutions *</label>
         <textarea
           required
           rows={3}
@@ -286,12 +286,12 @@ export default function ProjectForm({ initial, onSuccess, onCancel }: ProjectFor
         />
       </div>
 
-      <label className="flex items-center gap-2 text-sm text-slate-300">
+      <label className="flex items-center gap-2 text-sm text-neutral-700">
         <input
           type="checkbox"
           checked={form.featured}
           onChange={(e) => setForm({ ...form, featured: e.target.checked })}
-          className="rounded border-white/20"
+          className="rounded border-black/15"
         />
         Mark as featured project
       </label>

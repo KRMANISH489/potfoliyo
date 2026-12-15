@@ -41,29 +41,29 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#0a0a0f] px-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#f1f1f1] px-4">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <BrandLogo size="lg" />
-          <h1 className="mt-4 text-2xl font-bold text-white">Admin Login</h1>
-          <p className="mt-2 text-sm text-slate-400">
+          <BrandLogo size="md" />
+          <h1 className="mt-4 text-2xl font-bold text-neutral-900">Admin Login</h1>
+          <p className="mt-2 text-sm text-neutral-600">
             Sign in to manage your portfolio projects
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl"
+          className="rounded-2xl border border-black/10 bg-black/[0.03] p-8 backdrop-blur-xl"
         >
           <div className="mb-4 flex items-center justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-cyan-500/10">
-              <Lock className="h-6 w-6 text-cyan-400" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-orange-500/10">
+              <Lock className="h-6 w-6 text-[#ff6a00]" />
             </div>
           </div>
 
           <div className="space-y-4">
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-300">
+              <label className="mb-2 block text-sm font-medium text-neutral-700">
                 Email
               </label>
               <input
@@ -71,12 +71,12 @@ export default function AdminLoginPage() {
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-cyan-500/50"
+                className="w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 text-neutral-900 outline-none focus:border-orange-500/50"
                 placeholder="admin@portfolio.com"
               />
             </div>
             <div>
-              <label className="mb-2 block text-sm font-medium text-slate-300">
+              <label className="mb-2 block text-sm font-medium text-neutral-700">
                 Password
               </label>
               <input
@@ -84,7 +84,7 @@ export default function AdminLoginPage() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-white outline-none focus:border-cyan-500/50"
+                className="w-full rounded-xl border border-black/10 bg-black/[0.03] px-4 py-3 text-neutral-900 outline-none focus:border-orange-500/50"
                 placeholder="••••••••"
               />
             </div>
@@ -99,8 +99,8 @@ export default function AdminLoginPage() {
           </div>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
-          <Link href="/" className="text-cyan-400 hover:underline">
+        <p className="mt-6 text-center text-sm text-neutral-500">
+          <Link href="/" className="text-[#ff6a00] hover:underline">
             ← Back to portfolio
           </Link>
         </p>

@@ -1,86 +1,89 @@
 import Link from "next/link";
-import { SITE_CONFIG } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
   showText?: boolean;
+  /** `nav` = wordmark + IT SOLUTIONS; `full` = includes services line */
+  variant?: "nav" | "full";
   size?: "sm" | "md" | "lg" | "xl";
   className?: string;
   href?: string;
 }
 
+/** Fixed heights — no responsive jump so logo never suddenly looks oversized */
 const sizes = {
-  sm: { box: "h-8 w-8 rounded-lg text-[9px]", text: "text-base", gap: "gap-2", corner: "h-2.5 w-2.5" },
-  md: { box: "h-10 w-10 rounded-xl text-[11px]", text: "text-lg", gap: "gap-2.5", corner: "h-3 w-3" },
-  lg: { box: "h-12 w-12 rounded-xl text-xs", text: "text-xl", gap: "gap-3", corner: "h-3.5 w-3.5" },
-  xl: { box: "h-20 w-20 rounded-2xl text-2xl", text: "text-4xl", gap: "gap-4", corner: "h-5 w-5" },
+  sm: { className: "h-8 w-auto max-h-8", width: 120, height: 32 },
+  md: { className: "h-10 w-auto max-h-10", width: 160, height: 40 },
+  lg: { className: "h-12 w-auto max-h-12", width: 192, height: 48 },
+  xl: { className: "h-14 w-auto max-h-14", width: 224, height: 56 },
 };
 
-/** CodAbhi monogram — `CA` in a code-style box */
-function LogoMark({ size }: { size: "sm" | "md" | "lg" | "xl" }) {
-  const s = sizes[size];
-
-  return (
-    <div
-      className={cn(
-        "relative flex shrink-0 items-center justify-center overflow-hidden",
-        "border border-white/10 bg-gradient-to-br from-[#111118] to-[#0a0a0f]",
-        "font-mono font-bold shadow-lg shadow-black/40 transition-transform duration-200 group-hover:scale-105",
-        s.box
-      )}
-    >
-      <span className={cn("absolute left-0 top-0 rounded-tl-lg border-l-2 border-t-2 border-cyan-400/70", s.corner)} />
-      <span className={cn("absolute bottom-0 right-0 rounded-br-lg border-b-2 border-r-2 border-violet-500/70", s.corner)} />
-
-      <span className="relative z-10 tracking-tight">
-        <span className="text-cyan-400">C</span>
-        <span className="text-violet-400">A</span>
-      </span>
-
-    </div>
-  );
-}
-
-function BrandText({ size }: { size: "sm" | "md" | "lg" | "xl" }) {
-  const s = sizes[size];
-
-  return (
-    <span className={cn("font-mono font-semibold tracking-tight", s.text)}>
-      <span className="text-cyan-400">{SITE_CONFIG.brandPart1}</span>
-      <span className="text-white">{SITE_CONFIG.brandPart2}</span>
-    </span>
-  );
-}
-
 export default function BrandLogo({
-  showText = true,
+  variant = "nav",
   size = "md",
   className,
   href = "/",
 }: BrandLogoProps) {
   const s = sizes[size];
+  const src =
+    variant === "full" ? "/logo-codabhi.png" : "/logo-codabhi-nav.png";
 
-  const content = (
-    <div className={cn("group flex items-center", s.gap, className)}>
-      <LogoMark size={size} />
-      {showText && (
-        <div className="flex flex-col leading-tight">
-          <BrandText size={size} />
-          {size !== "sm" && (
-            <span className="mt-0.5 hidden text-[10px] font-medium uppercase tracking-[0.2em] text-slate-600 sm:block">
-              {SITE_CONFIG.brandTagline}
-            </span>
-          )}
-        </div>
+  const image = (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt="CODABHI IT SOLUTIONS"
+      width={s.width}
+      height={s.height}
+      className={cn(
+        "block max-w-[200px] object-contain object-left",
+        s.className,
+        className
       )}
-    </div>
+      decoding="async"
+    />
   );
 
   if (href) {
-    return <Link href={href}>{content}</Link>;
+    return (
+      <Link
+        href={href}
+        className="inline-flex shrink-0 items-center"
+        aria-label="CODABHI home"
+      >
+        {image}
+      </Link>
+    );
   }
 
-  return content;
+  return image;
 }
 
-export { LogoMark, BrandText };
+/** Compact wordmark for places that still need text styling */
+export function BrandText({
+  size = "md",
+  className,
+}: {
+  size?: "sm" | "md" | "lg" | "xl";
+  className?: string;
+}) {
+  const textSize =
+    size === "sm"
+      ? "text-base"
+      : size === "lg"
+        ? "text-xl"
+        : size === "xl"
+          ? "text-4xl"
+          : "text-lg";
+
+  return (
+    <span className={cn("font-semibold uppercase tracking-tight", textSize, className)}>
+      <span className="text-neutral-400">Cod</span>
+      <span className="text-[#ff6a00]">Abhi</span>
+    </span>
+  );
+}
+
+export function LogoMark({ size = "md" }: { size?: "sm" | "md" | "lg" | "xl" }) {
+  return <BrandLogo showText={false} size={size} href={undefined} />;
+}

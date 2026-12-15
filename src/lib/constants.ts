@@ -2,10 +2,11 @@
 export const SITE_CONFIG = {
   name: "Abhishek Kumar Mishra",
   /** Casual dev brand — navbar, logo, chatbot */
-  brand: "CodAbhi",
-  brandPart1: "Cod",
-  brandPart2: "Abhi",
-  brandTagline: "code · create · rank",
+  brand: "CODABHI",
+  brandPart1: "COD",
+  brandPart2: "ABHI",
+  brandTagline: "IT SOLUTIONS",
+
   role: "Full Stack Developer & SEO",
   headline:
     "I build fast websites with React.js, Node.js, and MongoDB — and handle the SEO that helps them get found.",

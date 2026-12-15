@@ -17,12 +17,12 @@ interface ButtonProps {
 
 const variants = {
   primary:
-    "bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40",
+    "bg-gradient-to-r from-[#ff6a00] to-[#e85d00] text-white shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40",
   secondary:
-    "bg-white/10 text-white border border-white/20 hover:bg-white/15",
-  ghost: "text-slate-300 hover:text-white hover:bg-white/5",
+    "bg-white text-neutral-900 border border-black/10 hover:bg-neutral-50 shadow-sm",
+  ghost: "text-neutral-700 hover:text-neutral-900 hover:bg-black/[0.04]",
   outline:
-    "border border-cyan-500/50 text-cyan-400 hover:bg-cyan-500/10",
+    "border border-orange-500/60 text-[#ff6a00] hover:bg-orange-500/10",
 };
 
 const sizes = {

@@ -40,13 +40,13 @@ export default function ServicesIndexPage() {
               <Link
                 key={page.slug}
                 href={`/services/${page.slug}`}
-                className="group rounded-2xl border border-white/10 bg-[#12121a] p-6 transition-colors hover:border-cyan-500/30 sm:p-8"
+                className="group rounded-2xl border border-black/10 bg-white p-6 transition-colors hover:border-orange-500/30 sm:p-8"
               >
-                <h2 className="text-xl font-bold text-white group-hover:text-cyan-400">
+                <h2 className="text-xl font-bold text-neutral-900 group-hover:text-[#ff6a00]">
                   {page.title}
                 </h2>
-                <p className="mt-3 text-sm text-slate-400">{page.intro}</p>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-cyan-400">
+                <p className="mt-3 text-sm text-neutral-600">{page.intro}</p>
+                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#ff6a00]">
                   Open page
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -54,9 +54,9 @@ export default function ServicesIndexPage() {
             ))}
           </div>
 
-          <div className="mt-16 rounded-2xl border border-cyan-500/20 bg-gradient-to-br from-cyan-500/10 to-violet-600/10 p-8 text-center sm:p-10">
-            <h2 className="text-2xl font-bold text-white">Need a custom scope?</h2>
-            <p className="mx-auto mt-3 max-w-xl text-slate-400">
+          <div className="mt-16 rounded-2xl border border-orange-500/20 bg-gradient-to-br from-orange-500/10 to-[#ff6a00]/5 p-8 text-center sm:p-10">
+            <h2 className="text-2xl font-bold text-neutral-900">Need a custom scope?</h2>
+            <p className="mx-auto mt-3 max-w-xl text-neutral-600">
               Send the project type and city. I will reply with timeline and a starting quote.
             </p>
             <div className="mt-6 flex justify-center">

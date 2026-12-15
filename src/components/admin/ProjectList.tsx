@@ -32,7 +32,7 @@ export default function ProjectList({ projects, onEdit, onRefresh }: ProjectList
 
   if (projects.length === 0) {
     return (
-      <p className="rounded-xl border border-white/10 bg-white/5 p-8 text-center text-slate-400">
+      <p className="rounded-xl border border-black/10 bg-black/[0.03] p-8 text-center text-neutral-600">
         No projects yet. Add your first project above.
       </p>
     );
@@ -43,7 +43,7 @@ export default function ProjectList({ projects, onEdit, onRefresh }: ProjectList
       {projects.map((project) => (
         <div
           key={project.id}
-          className="flex flex-col gap-4 rounded-xl border border-white/10 bg-white/5 p-4 sm:flex-row sm:items-center"
+          className="flex flex-col gap-4 rounded-xl border border-black/10 bg-black/[0.03] p-4 sm:flex-row sm:items-center"
         >
           <div className="relative h-20 w-32 shrink-0 overflow-hidden rounded-lg">
             <Image
@@ -57,13 +57,13 @@ export default function ProjectList({ projects, onEdit, onRefresh }: ProjectList
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
-              <h3 className="truncate font-semibold text-white">{project.name}</h3>
+              <h3 className="truncate font-semibold text-neutral-900">{project.name}</h3>
               {project.featured && (
                 <Star className="h-4 w-4 shrink-0 fill-amber-400 text-amber-400" />
               )}
             </div>
-            <p className="text-sm text-slate-500">{project.category}</p>
-            <p className="mt-1 line-clamp-1 text-sm text-slate-400">
+            <p className="text-sm text-neutral-500">{project.category}</p>
+            <p className="mt-1 line-clamp-1 text-sm text-neutral-600">
               {project.shortDescription}
             </p>
           </div>
@@ -73,7 +73,7 @@ export default function ProjectList({ projects, onEdit, onRefresh }: ProjectList
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-400 hover:text-cyan-400"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-black/10 text-neutral-600 hover:text-[#ff6a00]"
             >
               <ExternalLink className="h-4 w-4" />
             </a>

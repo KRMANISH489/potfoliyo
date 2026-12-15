@@ -82,27 +82,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               priority
               sizes="100vw"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0f] via-[#0a0a0f]/60 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#f1f1f1] via-[#f1f1f1]/60 to-transparent" />
           </div>
 
           <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="-mt-24 sm:-mt-32">
               <Link
                 href="/#projects"
-                className="mb-6 inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-cyan-400"
+                className="mb-6 inline-flex items-center gap-2 text-sm text-neutral-600 transition-colors hover:text-[#ff6a00]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Back to Projects
               </Link>
 
-              <span className="inline-block rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1 text-xs font-semibold text-cyan-400">
+              <span className="inline-block rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1 text-xs font-semibold text-[#ff6a00]">
                 {project.category}
               </span>
 
-              <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl lg:text-5xl">
+              <h1 className="mt-4 text-3xl font-bold text-neutral-900 sm:text-4xl lg:text-5xl">
                 {project.name}
               </h1>
-              <p className="mt-4 max-w-2xl text-lg text-slate-400">
+              <p className="mt-4 max-w-2xl text-lg text-neutral-600">
                 {project.shortDescription}
               </p>
 
@@ -120,32 +120,32 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2">
-              <h2 className="text-2xl font-bold text-white">Project Overview</h2>
-              <p className="mt-4 text-slate-400 leading-relaxed">{project.description}</p>
+              <h2 className="text-2xl font-bold text-neutral-900">Project Overview</h2>
+              <p className="mt-4 text-neutral-600 leading-relaxed">{project.description}</p>
             </div>
 
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-6">
+            <div className="space-y-4 rounded-2xl border border-black/10 bg-black/[0.03] p-6">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                   Client / Niche
                 </p>
-                <p className="mt-1 text-white">{project.clientNiche}</p>
+                <p className="mt-1 text-neutral-900">{project.clientNiche}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                   My Role
                 </p>
-                <p className="mt-1 text-white">{project.role}</p>
+                <p className="mt-1 text-neutral-900">{project.role}</p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-neutral-500">
                   Technologies
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg bg-white/5 px-3 py-1 text-sm text-cyan-400"
+                      className="rounded-lg bg-black/[0.03] px-3 py-1 text-sm text-[#ff6a00]"
                     >
                       {tech}
                     </span>
@@ -157,20 +157,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </section>
 
         {/* Features */}
-        <section className="border-t border-white/10 bg-white/[0.02] py-16">
+        <section className="border-t border-black/10 bg-white/[0.02] py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <h2 className="flex items-center gap-2 text-2xl font-bold text-white">
-              <CheckCircle2 className="h-6 w-6 text-cyan-400" />
+            <h2 className="flex items-center gap-2 text-2xl font-bold text-neutral-900">
+              <CheckCircle2 className="h-6 w-6 text-[#ff6a00]" />
               Features Developed
             </h2>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {project.features.map((feature) => (
                 <li
                   key={feature}
-                  className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4"
+                  className="flex items-start gap-3 rounded-xl border border-black/10 bg-black/[0.03] p-4"
                 >
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400" />
-                  <span className="text-slate-300">{feature}</span>
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#ff6a00]" />
+                  <span className="text-neutral-700">{feature}</span>
                 </li>
               ))}
             </ul>
@@ -181,19 +181,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <section className="py-16">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <div className="grid gap-6 md:grid-cols-2">
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
+              <div className="rounded-2xl border border-black/10 bg-black/[0.03] p-6">
+                <h3 className="flex items-center gap-2 text-lg font-semibold text-neutral-900">
                   <Lightbulb className="h-5 w-5 text-amber-400" />
                   Challenges
                 </h3>
-                <p className="mt-4 text-slate-400 leading-relaxed">{project.challenges}</p>
+                <p className="mt-4 text-neutral-600 leading-relaxed">{project.challenges}</p>
               </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-6">
-                <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                  <Wrench className="h-5 w-5 text-cyan-400" />
+              <div className="rounded-2xl border border-black/10 bg-black/[0.03] p-6">
+                <h3 className="flex items-center gap-2 text-lg font-semibold text-neutral-900">
+                  <Wrench className="h-5 w-5 text-[#ff6a00]" />
                   Solutions
                 </h3>
-                <p className="mt-4 text-slate-400 leading-relaxed">{project.solutions}</p>
+                <p className="mt-4 text-neutral-600 leading-relaxed">{project.solutions}</p>
               </div>
             </div>
           </div>
@@ -201,14 +201,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Gallery */}
         {project.gallery.length > 0 && (
-          <section className="border-t border-white/10 py-16">
+          <section className="border-t border-black/10 py-16">
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-              <h2 className="text-2xl font-bold text-white">Screenshots</h2>
+              <h2 className="text-2xl font-bold text-neutral-900">Screenshots</h2>
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {project.gallery.map((img, i) => (
                   <div
                     key={i}
-                    className="relative aspect-video overflow-hidden rounded-xl border border-white/10"
+                    className="relative aspect-video overflow-hidden rounded-xl border border-black/10"
                   >
                     <Image
                       src={img}
@@ -225,17 +225,17 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
 
         {/* Navigation */}
-        <section className="border-t border-white/10 py-12">
+        <section className="border-t border-black/10 py-12">
           <div className="mx-auto flex max-w-5xl justify-between gap-4 px-4 sm:px-6 lg:px-8">
             {prev ? (
               <Link
                 href={`/projects/${prev.slug}`}
-                className="group flex items-center gap-2 text-slate-400 transition-colors hover:text-cyan-400"
+                className="group flex items-center gap-2 text-neutral-600 transition-colors hover:text-[#ff6a00]"
               >
                 <ArrowLeft className="h-4 w-4" />
                 <div>
-                  <p className="text-xs text-slate-500">Previous</p>
-                  <p className="font-medium text-white group-hover:text-cyan-400">
+                  <p className="text-xs text-neutral-500">Previous</p>
+                  <p className="font-medium text-neutral-900 group-hover:text-[#ff6a00]">
                     {prev.name}
                   </p>
                 </div>
@@ -247,11 +247,11 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {next ? (
               <Link
                 href={`/projects/${next.slug}`}
-                className="group flex items-center gap-2 text-right text-slate-400 transition-colors hover:text-cyan-400"
+                className="group flex items-center gap-2 text-right text-neutral-600 transition-colors hover:text-[#ff6a00]"
               >
                 <div>
-                  <p className="text-xs text-slate-500">Next</p>
-                  <p className="font-medium text-white group-hover:text-cyan-400">
+                  <p className="text-xs text-neutral-500">Next</p>
+                  <p className="font-medium text-neutral-900 group-hover:text-[#ff6a00]">
                     {next.name}
                   </p>
                 </div>
