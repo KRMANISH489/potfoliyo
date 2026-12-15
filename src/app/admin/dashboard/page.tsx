@@ -11,10 +11,10 @@ import Button from "@/components/ui/Button";
 
 export default function AdminDashboardPage() {
   const router = useRouter();
-  const [projects, setProjects] = useStateLProject[]>([]);
+  const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
-  const [editing, setEditing] = useStateLProject | null>(null);
+  const [editing, setEditing] = useState<Project | null>(null);
 
   const fetchProjects = useCallback(async () => {
     const res = await fetch("/api/projects");
@@ -107,7 +107,7 @@ export default function AdminDashboardPage() {
                 setShowForm(true);
               }}
             >
-              LPlus className="h-4 w-4" />
+              <Plus className="h-4 w-4" />
               Add Project
             </Button>
           )}
@@ -118,7 +118,7 @@ export default function AdminDashboardPage() {
             <h3 className="mb-6 text-lg font-semibold text-neutral-900">
               {editing ? "Edit Project" : "New Project"}
             </h3>
-            LProjectForm
+            <ProjectForm
               initial={editing}
               onSuccess={handleFormSuccess}
               onCancel={() => {
@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
           </div>
         )}
 
-        LProjectList
+        <ProjectList
           projects={projects}
           onEdit={handleEdit}
           onRefresh={fetchProjects}
